@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Dar Safeera | Luxury Modest Wear',
   description: 'Defining the future of luxury modest wear through heritage and innovation.',
   icons: {
-    icon: '/logo.png'
+    icon: '/logo-light.png'
   }
 };
 

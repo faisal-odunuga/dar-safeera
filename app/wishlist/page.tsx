@@ -75,7 +75,7 @@ export default function WishlistPage() {
                       </p>
                     </div>
                     <span className='text-lg font-medium text-primary'>
-                      {product.currency} {product.price}
+                      ₦ {product.price.toLocaleString()}
                     </span>
                   </div>
                   <button

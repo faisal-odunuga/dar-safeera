@@ -64,7 +64,7 @@ export default function ShoppingBagPage() {
                             </p>
                           </div>
                           <p className='text-sm md:text-xl font-sans font-semibold whitespace-nowrap'>
-                            {item.currency} {item.price}
+                            ₦ {item.price.toLocaleString()}
                           </p>
                         </div>
                         <div className='flex flex-row gap-4 md:gap-8 pt-2 md:pt-4'>
@@ -121,7 +121,7 @@ export default function ShoppingBagPage() {
                 <div className='space-y-6 font-sans'>
                   <div className='flex justify-between items-center text-on-surface-variant'>
                     <span className='text-sm'>Subtotal</span>
-                    <span className='font-semibold text-primary'>AED {subtotal}</span>
+                    <span className='font-semibold text-primary'>₦ {subtotal.toLocaleString()}</span>
                   </div>
                   <div className='flex justify-between items-center text-on-surface-variant'>
                     <span className='text-sm'>Shipping</span>
@@ -131,12 +131,12 @@ export default function ShoppingBagPage() {
                   </div>
                   <div className='flex justify-between items-center text-on-surface-variant'>
                     <span className='text-sm'>Tax</span>
-                    <span className='font-semibold text-primary'>AED 0</span>
+                    <span className='font-semibold text-primary'>₦ 0</span>
                   </div>
                   <div className='pt-6 mt-6 border-t border-outline-variant/30'>
                     <div className='flex justify-between items-end mb-8'>
                       <span className='text-lg text-primary font-serif'>Estimated Total</span>
-                      <span className='text-3xl font-serif text-primary'>AED {subtotal}</span>
+                      <span className='text-3xl font-serif text-primary'>₦ {subtotal.toLocaleString()}</span>
                     </div>
                   </div>
                   <div className='space-y-4'>
@@ -147,7 +147,7 @@ export default function ShoppingBagPage() {
                       Proceed to Checkout
                     </Link>
                     <p className='text-[11px] text-on-surface-variant/70 text-center leading-relaxed'>
-                      Complimentary shipping on orders above AED 5,000. Secure checkout powered by
+                      Complimentary shipping on orders above ₦ 500,000. Secure checkout powered by
                       Dar Safeera global logistics.
                     </p>
                   </div>
