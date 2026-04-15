@@ -67,7 +67,7 @@ export default function HomePage() {
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src="/products/black_abaya.png"
+                    src="/delivery.png"
                     alt="Abaya Detail shot"
                     fill
                     className="object-cover"
