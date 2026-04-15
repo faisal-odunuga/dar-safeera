@@ -17,7 +17,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: 'the-obsidian-drape',
-    name: 'The Obsidian Drape',
+    name: 'The Obsidian Silk Abaya',
     material: 'Midnight Silk Crepe',
     price: 245000,
     color: 'blue',
@@ -34,7 +34,7 @@ export const products: Product[] = [
   },
   {
     id: 'dusk-velvet-monolith',
-    name: 'Dusk Velvet Monolith',
+    name: 'The Dusk Velvet Abaya',
     material: 'Crushed Italian Velvet',
     price: 265000,
     color: 'green',
@@ -54,7 +54,7 @@ export const products: Product[] = [
   },
   {
     id: 'the-sahara-wrap',
-    name: 'The Sahara Wrap',
+    name: 'The Sahara Linen Abaya',
     material: 'Raw Desert Linen',
     price: 200000,
     color: 'red',
@@ -70,7 +70,7 @@ export const products: Product[] = [
   },
   {
     id: 'gold-thread-narrative',
-    name: 'Gold Thread Narrative',
+    name: 'The Royal Gold-Stitched Abaya',
     material: 'Japanese Crepe',
     price: 280000,
     color: 'black',
@@ -86,7 +86,7 @@ export const products: Product[] = [
   },
   {
     id: 'the-ether-overlay',
-    name: 'The Ether Overlay',
+    name: 'The Ethereal Organza Abaya',
     material: 'Layered Silk Organza',
     price: 230000,
     color: 'green',
@@ -106,7 +106,7 @@ export const products: Product[] = [
   },
   {
     id: 'structure-no-04',
-    name: 'Structure No. 04',
+    name: 'The Signature White Abaya',
     material: 'Bonded Satin Crepe',
     price: 240000,
     color: 'white',
@@ -122,7 +122,7 @@ export const products: Product[] = [
   },
   {
     id: 'the-amber-weave',
-    name: 'The Amber Weave',
+    name: 'The Mocha Reserve Abaya',
     material: 'Brushed Italian Cotton',
     price: 215000,
     color: 'brown',
@@ -138,7 +138,7 @@ export const products: Product[] = [
   },
   {
     id: 'blossom-organza-drape',
-    name: 'Blossom Organza Drape',
+    name: 'The Pink Blossom Abaya',
     material: 'Silk Organza Blend',
     price: 225000,
     color: 'pink',
@@ -154,7 +154,7 @@ export const products: Product[] = [
   },
   {
     id: 'dusty-rose-wrap',
-    name: 'Dusty Rose Wrap',
+    name: 'The Dusty Rose Wrap Abaya',
     material: 'Textured Crepe',
     price: 260000,
     color: 'pink',
