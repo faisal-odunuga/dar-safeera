@@ -17,8 +17,8 @@ export default function OrderConfirmedPage() {
   }, [clearBag]);
 
   return (
-    <div className="bg-surface text-on-background font-sans min-h-screen flex flex-col">
-      <main className="flex-grow flex items-center justify-center px-6 relative overflow-hidden">
+    <div className="bg-surface text-on-background pt-20 font-sans min-h-screen flex flex-col">
+      <main className="flex-grow flex items-center justify-center relative overflow-hidden">
         {/* Faint Brand Watermark */}
         <div className="absolute inset-0 z-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
           <Image

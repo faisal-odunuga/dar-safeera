@@ -18,7 +18,7 @@ export default function Navbar() {
       <div className='flex justify-between items-center w-full px-6 md:px-12 py-6 mx-auto'>
         <div className='flex items-center gap-12'>
           <Link href='/' className='text-2xl font-serif tracking-tight text-primary'>
-            <Image src='/logo.png' alt='Logo' width={80} height={80} />
+            <Image src='/logo.png' alt='Logo' width={70} height={70} />
           </Link>
           <div className='hidden lg:flex items-center space-x-10'>
             {['Collections', 'New Arrivals'].map((item) => (

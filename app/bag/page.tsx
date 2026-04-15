@@ -134,9 +134,9 @@ export default function ShoppingBagPage() {
                     <span className='font-semibold text-primary'>₦ 0</span>
                   </div>
                   <div className='pt-6 mt-6 border-t border-outline-variant/30'>
-                    <div className='flex justify-between items-end mb-8'>
+                    <div className='flex flex-col xl:flex-row justify-between xl:items-end gap-2 xl:gap-0 mb-8'>
                       <span className='text-lg text-primary font-serif'>Estimated Total</span>
-                      <span className='text-3xl font-serif text-primary'>₦ {subtotal.toLocaleString()}</span>
+                      <span className='text-3xl font-serif text-primary whitespace-nowrap'>₦ {subtotal.toLocaleString()}</span>
                     </div>
                   </div>
                   <div className='space-y-4'>
