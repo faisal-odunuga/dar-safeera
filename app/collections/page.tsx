@@ -49,7 +49,7 @@ function CollectionsContent() {
           </div>
 
           <div className='flex flex-wrap gap-8 items-center font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-primary border-b border-primary/10 pb-4 w-full md:w-auto relative'>
-            {['Collection', 'Color', 'Fabric'].map((filterType) => (
+            {(['Collection', 'Color', 'Fabric'] as const).map((filterType) => (
               <div key={filterType} className='relative group'>
                 <div
                   onClick={() => setActiveDropdown(activeDropdown === filterType ? null : filterType)}
@@ -71,7 +71,7 @@ function CollectionsContent() {
                       <div
                         key={opt}
                         onClick={() => updateFilter(filterType, opt)}
-                        className={`px-6 py-4 hover:bg-surface-container-low cursor-pointer transition-colors capitalize ${filters[filterType] === opt ? 'bg-surface-container text-primary font-bold' : ''}`}
+                        className={`px-6 py-4 hover:bg-surface-container-low cursor-pointer transition-colors capitalize ${filters[filterType]?.toLowerCase() === opt.toLowerCase() ? 'bg-surface-container text-primary font-bold' : ''}`}
                       >
                         {opt}
                       </div>

@@ -10,9 +10,9 @@ export function useProductFilters() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   
   const filters = useMemo(() => ({
-    Collection: searchParams.get('Collection') || '',
-    Color: searchParams.get('Color') || '',
-    Fabric: searchParams.get('Fabric') || ''
+    Collection: searchParams.get('collection') || '',
+    Color: searchParams.get('color') || '',
+    Fabric: searchParams.get('fabric') || ''
   }), [searchParams]);
 
   const uniqueOptions = useMemo(() => {
@@ -25,19 +25,21 @@ export function useProductFilters() {
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
-      const matchCollection = !filters.Collection || p.category === filters.Collection;
-      const matchColor = !filters.Color || p.color === filters.Color;
-      const matchFabric = !filters.Fabric || p.material === filters.Fabric;
+      const matchCollection = !filters.Collection || p.category.toLowerCase() === filters.Collection.toLowerCase();
+      const matchColor = !filters.Color || p.color.toLowerCase() === filters.Color.toLowerCase();
+      const matchFabric = !filters.Fabric || p.material.toLowerCase() === filters.Fabric.toLowerCase();
       return matchCollection && matchColor && matchFabric;
     });
   }, [filters]);
 
   const updateFilter = useCallback((filterType: string, value: string) => {
     const newParams = new URLSearchParams(searchParams.toString());
+    const queryKey = filterType.toLowerCase();
+    
     if (value) {
-      newParams.set(filterType, value);
+      newParams.set(queryKey, value.toLowerCase());
     } else {
-      newParams.delete(filterType);
+      newParams.delete(queryKey);
     }
     
     if (searchParams.toString() !== newParams.toString()) {
