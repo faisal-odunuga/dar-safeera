@@ -29,10 +29,10 @@ export default function HomePage() {
                 Autumn/Winter 2024
               </span>
               <h1 className="text-6xl md:text-8xl lg:text-9xl leading-[0.9] -tracking-[0.04em] text-primary mb-8">
-                The Silent<br />Archive.
+                Ethereal<br />Modesty.
               </h1>
               <p className="text-lg text-on-surface-variant max-w-sm leading-relaxed mb-10">
-                Exploring the intersection of ancestral tradition and contemporary silhouette. Crafted for the modern nomad.
+                Exploring the intersection of ancestral tradition and contemporary silhouettes. Exquisite abayas meticulously crafted for the elegant woman.
               </p>
               <Link 
                 href="/collections" 
@@ -67,8 +67,8 @@ export default function HomePage() {
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src="/delivery.png"
-                    alt="Detail shot"
+                    src="/products/black_abaya.png"
+                    alt="Abaya Detail shot"
                     fill
                     className="object-cover"
                     referrerPolicy="no-referrer"
@@ -135,7 +135,7 @@ export default function HomePage() {
                 <div className="aspect-[16/9] overflow-hidden bg-surface-container mb-6 relative">
                   <Image
                     src="/products/red_abaya.png"
-                    alt="Artisan hands"
+                    alt="Red Abaya Craftsmanship"
                     fill
                     className="object-cover"
                     referrerPolicy="no-referrer"
@@ -150,7 +150,7 @@ export default function HomePage() {
                   <div className="relative w-full h-full">
                     <Image
                       src="/products/blue_abaya.png"
-                      alt="Fabric swatches"
+                      alt="Blue Abaya Detail"
                       fill
                       className="object-cover"
                       referrerPolicy="no-referrer"

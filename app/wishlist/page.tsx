@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, X, Heart } from 'lucide-react';
+import { ShoppingBag, X, Heart, Minus, Plus } from 'lucide-react';
 import { motion } from 'motion/react';
 import Footer from '@/components/Footer';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -12,7 +12,7 @@ import { products } from '@/lib/products';
 import { useStoreContext } from '@/components/StoreProvider';
 
 export default function WishlistPage() {
-  const { wishlist, toggleWishlist, addToBag } = useStoreContext();
+  const { wishlist, toggleWishlist, addToBag, bag, updateQuantity } = useStoreContext();
 
   const wishlistItems = products.filter((p) => wishlist.includes(p.id));
 
@@ -78,12 +78,38 @@ export default function WishlistPage() {
                       ₦ {product.price.toLocaleString()}
                     </span>
                   </div>
-                  <button
-                    onClick={() => addToBag(product, product.sizes[0])}
-                    className='w-full py-4 bg-primary text-white font-sans text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-primary-container transition-all'
-                  >
-                    Add to Bag
-                  </button>
+                  {(() => {
+                    const bagItem = bag.find((item) => item.id === product.id);
+                    if (bagItem) {
+                      return (
+                        <div className="flex items-center justify-between border border-primary/20 w-full">
+                          <button
+                            onClick={() => updateQuantity(bagItem.id, bagItem.selectedSize, -1)}
+                            className="p-4 hover:bg-surface-container transition-colors text-primary"
+                          >
+                            <Minus size={16} />
+                          </button>
+                          <span className="font-sans text-sm font-bold text-primary">
+                            {bagItem.quantity}
+                          </span>
+                          <button
+                            onClick={() => updateQuantity(bagItem.id, bagItem.selectedSize, 1)}
+                            className="p-4 hover:bg-surface-container transition-colors text-primary"
+                          >
+                            <Plus size={16} />
+                          </button>
+                        </div>
+                      );
+                    }
+                    return (
+                      <button
+                        onClick={() => addToBag(product, product.sizes[0])}
+                        className='w-full py-4 bg-primary text-white font-sans text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-primary-container transition-all'
+                      >
+                        Add to Bag
+                      </button>
+                    );
+                  })()}
                 </div>
               </motion.div>
             ))}

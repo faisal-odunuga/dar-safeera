@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Product } from './products';
 
 export interface BagItem extends Product {
@@ -15,14 +15,17 @@ export function useStore() {
 
   // Load from localStorage on mount
   useEffect(() => {
-    const savedBag = localStorage.getItem('dar_safeera_bag');
-    const savedWishlist = localStorage.getItem('dar_safeera_wishlist');
+    const loadState = async () => {
+      const savedBag = localStorage.getItem('dar_safeera_bag');
+      const savedWishlist = localStorage.getItem('dar_safeera_wishlist');
+      
+      if (savedBag) setBag(JSON.parse(savedBag));
+      if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+      
+      setIsInitialized(true);
+    };
     
-    if (savedBag) setBag(JSON.parse(savedBag));
-    if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
-    
-    setIsInitialized(true);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadState();
   }, []);
 
   // Sync to localStorage on changes
@@ -38,7 +41,7 @@ export function useStore() {
     }
   }, [wishlist, isInitialized]);
 
-  const addToBag = (product: Product, size: string) => {
+  const addToBag = useCallback((product: Product, size: string) => {
     setBag((prev) => {
       const existing = prev.find((item) => item.id === product.id && item.selectedSize === size);
       if (existing) {
@@ -50,13 +53,13 @@ export function useStore() {
       }
       return [...prev, { ...product, selectedSize: size, quantity: 1 }];
     });
-  };
+  }, []);
 
-  const removeFromBag = (id: string, size: string) => {
+  const removeFromBag = useCallback((id: string, size: string) => {
     setBag((prev) => prev.filter((item) => !(item.id === id && item.selectedSize === size)));
-  };
+  }, []);
 
-  const updateQuantity = (id: string, size: string, delta: number) => {
+  const updateQuantity = useCallback((id: string, size: string, delta: number) => {
     setBag((prev) =>
       prev.map((item) =>
         item.id === id && item.selectedSize === size
@@ -64,15 +67,15 @@ export function useStore() {
           : item
       )
     );
-  };
+  }, []);
 
-  const toggleWishlist = (id: string) => {
+  const toggleWishlist = useCallback((id: string) => {
     setWishlist((prev) =>
       prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
     );
-  };
+  }, []);
 
-  const clearBag = () => setBag([]);
+  const clearBag = useCallback(() => setBag([]), []);
 
   return {
     bag,
